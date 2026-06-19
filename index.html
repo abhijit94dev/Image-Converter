@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free professional image converter and compressor by THE WILLMINT. Convert JPG, PNG, WEBP instantly. Compress with live preview. Resize with social presets. 100% private — all processing happens in your browser. No uploads to servers.">
+    <meta name="keywords" content="image converter, image compressor, jpg to png, png to webp, image optimizer, compress images, resize images, free image tool, willmint">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="THE WILLMINT">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="THE WILLMINT | Free Image Converter &amp; Compressor">
+    <meta property="og:description" content="Convert and compress images instantly. JPG, PNG, WEBP. Free, private, no server upload. Premium tool by THE WILLMINT.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thewillmint.com/tools/image-converter">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/0B1220/22C55E?text=THE+WILLMINT+Image+Tool">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="THE WILLMINT | Free Image Converter &amp; Compressor">
+    <meta name="twitter:description" content="Convert and compress images instantly. JPG, PNG, WEBP. Free, private, no server upload.">
+    <meta name="twitter:image" content="https://via.placeholder.com/1200x630/0B1220/22C55E?text=THE+WILLMINT+Image+Tool">
+    
+    <title>THE WILLMINT | Free Image Converter &amp; Compressor - Optimize JPG, PNG, WEBP</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- JSZip for ZIP downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+        }
+
+        .premium-card {
+            background-color: #162033;
+            border: 1px solid #1B4332;
+            transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .premium-card:hover {
+            border-color: #22C55E;
+        }
+
+        .upload-zone {
+            transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .upload-zone.dragover {
+            border-color: #22C55E;
+            background-color: #1a2539;
+            transform: scale(1.005);
+        }
+
+        .nav-link {
+            transition: color 0.15s ease;
+        }
+        
+        .nav-link:hover {
+            color: #22C55E;
+        }
+
+        .stat-card {
+            background-color: #0B1220;
+        }
+
+        .modern-slider {
+            accent-color: #22C55E;
+        }
+
+        .format-btn {
+            transition: all 0.15s ease;
+        }
+
+        .format-btn.active {
+            background-color: #22C55E;
+            color: #0B1220;
+            font-weight: 600;
+        }
+
+        .thumbnail {
+            transition: all 0.15s ease;
+        }
+        
+        .thumbnail.active {
+            box-shadow: 0 0 0 3px #22C55E;
+        }
+
+        .preview-container {
+            background-color: #0B1220;
+            border: 1px solid #1B4332;
+        }
+
+        .toast {
+            animation: slideIn 0.25s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .premium-button {
+            transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .premium-button:hover {
+            transform: translateY(-1px);
+        }
+
+        .premium-button:active {
+            transform: translateY(0);
+        }
+
+        .section-header {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #B8C1D1;
+        }
+
+        .metric-value {
+            font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+            font-weight: 600;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+
+        .image-preview {
+            max-height: 480px;
+            object-fit: contain;
+            width: 100%;
+            height: 100%;
+        }
+
+        .preset-btn {
+            font-size: 0.7rem;
+            padding: 5px 9px;
+            transition: all 0.15s ease;
+        }
+
+        .preset-btn:hover {
+            background-color: #1B4332;
+            color: #22C55E;
+        }
+
+        .fintech-shadow {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.45);
+        }
+
+        .compare-label {
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(8px);
+            font-size: 10px;
+            padding: 2px 9px;
+            border-radius: 9999px;
+        }
+
+        #preview-area {
+            min-height: 380px;
+            max-height: 520px;
+        }
+
+        #side-preview {
+            min-height: 380px;
+        }
+
+        /* Force the entire side-by-side area (labels + images + grid) to be 100% invisible and removed from layout when no image is loaded */
+        #side-preview.hidden,
+        #side-preview[style*="display: none"],
+        #side-preview[style*="display:none"],
+        #side-preview.empty-state {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            position: absolute !important;
+            left: -99999px !important;
+        }
+
+        /* Aggressively hide any image or label inside when the side-preview is hidden or has no src */
+        #side-preview.hidden .compare-label,
+        #side-preview[style*="display: none"] .compare-label,
+        #side-preview img:not([src]),
+        #side-preview img[src=""],
+        #side-preview img[alt=""] {
+            display: none !important;
+            visibility: hidden !important;
+            width: 0 !important;
+            height: 0 !important;
+            opacity: 0 !important;
+        }
+    </style>
+</head>
+<body class="bg-[#0B1220] text-[#FFFFFF] min-h-screen">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-[#162033] border-b border-[#1B4332]">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-[#22C55E] rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-leaf text-[#0B1220] text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-2xl tracking-tighter heading-font">THE WILLMINT</div>
+                    </div>
+                </div>
+
+                <!-- Nav -->
+                <div class="hidden md:flex items-center gap-8 text-sm">
+                    <a href="#" class="nav-link text-[#B8C1D1] hover:text-white font-medium">Tools</a>
+                    <a href="#" class="nav-link text-[#B8C1D1] hover:text-white font-medium">Pricing</a>
+                    <a href="#" class="nav-link text-[#B8C1D1] hover:text-white font-medium">Blog</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:flex items-center gap-2 bg-[#0B1220] px-3 py-1.5 rounded-2xl text-xs border border-[#1B4332]">
+                        <div class="w-2 h-2 bg-[#22C55E] rounded-full animate-pulse"></div>
+                        <span class="text-[#B8C1D1]">100% Private • Browser-only</span>
+                    </div>
+                    
+                    <button onclick="window.location.reload()" 
+                            class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-2xl border border-[#1B4332] hover:bg-[#1B4332] transition-colors">
+                        <i class="fa-solid fa-redo text-xs"></i>
+                        <span class="hidden sm:inline">Reset</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Compact Hero -->
+    <div class="max-w-screen-xl mx-auto px-6 pt-5 pb-3">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-[42px] leading-none font-semibold heading-font tracking-tighter">Image Converter &amp; Compressor</h1>
+            <p class="mt-1.5 text-[#B8C1D1] text-base">Professional results. Zero complexity. Completely private.</p>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="max-w-screen-xl mx-auto px-6 pb-12">
+        
+        <!-- Upload Area (Always prominent) -->
+        <div class="mb-5">
+            <div id="upload-zone"
+                 class="upload-zone border-2 border-dashed border-[#22C55E]/30 hover:border-[#22C55E] bg-[#162033] rounded-3xl p-8 text-center cursor-pointer">
+                <div class="flex flex-col items-center">
+                    <div class="w-11 h-11 bg-[#0B1220] rounded-2xl flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-cloud-upload-alt text-[#22C55E] text-3xl"></i>
+                    </div>
+                    <div class="font-semibold text-xl">Drop images here or click to upload</div>
+                    <p class="text-[#B8C1D1] mt-1 text-sm">JPG • PNG • WEBP • Up to 10MB each • Multiple files supported</p>
+                    
+                    <input type="file" id="file-input" multiple accept="image/jpeg,image/png,image/webp" class="hidden">
+                    
+                    <div class="mt-4 flex items-center gap-3 text-xs">
+                        <div class="flex items-center gap-1 text-[#B8C1D1]">
+                            <i class="fa-solid fa-check text-[#22C55E]"></i>
+                            <span>Private</span>
+                        </div>
+                        <div class="w-px h-3 bg-[#1B4332]"></div>
+                        <div class="flex items-center gap-1 text-[#B8C1D1]">
+                            <i class="fa-solid fa-check text-[#22C55E]"></i>
+                            <span>Instant</span>
+                        </div>
+                        <div class="w-px h-3 bg-[#1B4332]"></div>
+                        <div class="flex items-center gap-1 text-[#B8C1D1]">
+                            <i class="fa-solid fa-check text-[#22C55E]"></i>
+                            <span>Free</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Multi-image Thumbnails Bar -->
+        <div id="thumbnails-section" class="mb-5 hidden">
+            <div class="flex items-center justify-between mb-2.5 px-1">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold tracking-wider text-[#B8C1D1]">YOUR IMAGES</span>
+                    <span id="image-count" class="bg-[#1B4332] text-white text-[10px] font-mono px-2 py-px rounded-full">0</span>
+                </div>
+                <button onclick="document.getElementById('file-input').click()" 
+                        class="flex items-center gap-1.5 text-xs font-medium text-[#22C55E] hover:text-[#4ade80] transition-colors">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add more</span>
+                </button>
+            </div>
+            <div id="thumbnails" class="flex gap-2.5 overflow-x-auto pb-1 scrollbar-thin">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+
+        <!-- Core Interface -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            
+            <!-- Main Settings (Simple &amp; Clean) -->
+            <div class="lg:col-span-4">
+                <div class="premium-card rounded-3xl p-5 fintech-shadow">
+                    <div class="mb-4">
+                        <div class="section-header mb-1.5">MAIN SETTINGS</div>
+                    </div>
+
+                    <!-- Output Format -->
+                    <div class="mb-5">
+                        <div class="text-xs font-semibold text-[#B8C1D1] mb-2">OUTPUT FORMAT</div>
+                        <div class="flex rounded-2xl border border-[#1B4332] overflow-hidden text-sm">
+                            <button onclick="setFormat(this, 'image/jpeg')" data-format="image/jpeg"
+                                    class="format-btn flex-1 py-2 px-3 font-medium bg-[#0B1220] hover:bg-[#1B4332]">JPG</button>
+                            <button onclick="setFormat(this, 'image/png')" data-format="image/png"
+                                    class="format-btn flex-1 py-2 px-3 font-medium bg-[#0B1220] hover:bg-[#1B4332]">PNG</button>
+                            <button onclick="setFormat(this, 'image/webp')" data-format="image/webp"
+                                    class="format-btn flex-1 py-2 px-3 font-medium bg-[#0B1220] hover:bg-[#1B4332]">WEBP</button>
+                        </div>
+                    </div>
+
+                    <!-- Quality Slider -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="text-xs font-semibold text-[#B8C1D1]">QUALITY</div>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="quality-num" value="85" min="10" max="100" step="1"
+                                       class="w-12 bg-[#0B1220] border border-[#1B4332] rounded-2xl text-center text-sm py-1 font-mono"
+                                       oninput="handleQuality(this.value)">
+                                <span class="text-xs text-[#B8C1D1]">%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="quality-slider" min="10" max="100" step="1" value="85"
+                               class="modern-slider w-full accent-[#22C55E] cursor-pointer"
+                               oninput="handleQuality(this.value)">
+                        <div class="flex justify-between text-[10px] text-[#B8C1D1] mt-1">
+                            <span>Smaller file</span>
+                            <span>Higher quality</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview (Primary Focus - Large) -->
+            <div class="lg:col-span-8">
+                <div class="premium-card rounded-3xl p-5 fintech-shadow">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div>
+                                <div class="section-header">PREVIEW</div>
+                                <div id="preview-filename" class="text-sm text-[#B8C1D1] truncate max-w-[260px]">Upload an image to begin</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="openFullscreen()" 
+                                    class="flex items-center justify-center w-9 h-9 bg-[#0B1220] hover:bg-[#1B4332] border border-[#1B4332] rounded-2xl text-[#B8C1D1] hover:text-white transition-colors"
+                                    aria-label="Open fullscreen preview">
+                                <i class="fa-solid fa-expand text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Preview Container -->
+                    <div id="preview-area" class="preview-container rounded-2xl overflow-hidden relative" style="min-height: 400px; max-height: 520px;">
+                        
+                        <!-- Empty State -->
+                        <div id="preview-empty" class="flex flex-col items-center justify-center h-full text-center p-8">
+                            <div class="w-14 h-14 bg-[#162033] rounded-2xl flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-image text-3xl text-[#1B4332]"></i>
+                            </div>
+                            <div class="font-medium text-[#B8C1D1]">No image selected</div>
+                            <p class="text-xs text-[#B8C1D1] mt-1 max-w-[180px]">Upload an image above to see the live before &amp; after preview</p>
+                        </div>
+
+                        <!-- Side by Side Preview - completely hidden (display:none + strong CSS) until at least one image is loaded. 
+                             This prevents any "Original image" / "Optimized image" placeholders or broken icons from ever appearing. -->
+                        <div id="side-preview" class="w-full h-full" style="display:none !important; visibility:hidden !important; height:0 !important; min-height:0 !important; overflow:hidden !important; opacity:0 !important;">
+                            <div class="grid grid-cols-2 h-full gap-px bg-[#1B4332]">
+                                <div onclick="showLargeImage('original')" class="bg-[#0B1220] relative overflow-hidden cursor-pointer hover:brightness-95 transition-all" title="Click to view original large">
+                                    <div class="absolute top-3 left-3 compare-label text-white text-xs font-medium">Original</div>
+                                    <img id="side-before" class="w-full h-full object-contain" alt="">
+                                </div>
+                                <div onclick="showLargeImage('optimized')" class="bg-[#0B1220] relative overflow-hidden cursor-pointer hover:brightness-95 transition-all" title="Click to view optimized large">
+                                    <div class="absolute top-3 left-3 compare-label text-white text-xs font-medium">Optimized</div>
+                                    <img id="side-after" class="w-full h-full object-contain" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats (Always visible) -->
+                    <div class="mt-4 grid grid-cols-3 gap-3">
+                        <div class="stat-card rounded-2xl p-3">
+                            <div class="text-[10px] text-[#B8C1D1]">Original Size</div>
+                            <div id="stat-orig-size" class="metric-value">—</div>
+                        </div>
+                        <div class="stat-card rounded-2xl p-3">
+                            <div class="text-[10px] text-[#B8C1D1]">Converted Size</div>
+                            <div id="stat-conv-size" class="metric-value">—</div>
+                        </div>
+                        <div class="stat-card rounded-2xl p-3">
+                            <div class="text-[10px] text-[#B8C1D1]">Saved</div>
+                            <div id="stat-saved" class="metric-value text-[#22C55E]">—</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Detailed Stats (Collapsible) -->
+                    <div class="mt-2">
+                        <button id="stats-toggle"
+                                class="flex items-center gap-1 text-xs text-[#B8C1D1] hover:text-white transition-colors">
+                            <span>Show detailed stats</span>
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </button>
+                        <div id="detailed-stats" class="hidden mt-2.5 text-xs bg-[#0B1220] rounded-2xl p-3 border border-[#1B4332]">
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[#B8C1D1]">
+                                <div class="flex justify-between"><span>Resolution</span> <span id="stat-resolution" class="font-medium text-white">—</span></div>
+                                <div class="flex justify-between"><span>Output Format</span> <span id="stat-format" class="font-medium text-white">—</span></div>
+                                <div class="flex justify-between"><span>Compression Ratio</span> <span id="stat-ratio" class="font-medium text-[#22C55E]">—</span></div>
+                                <div class="flex justify-between"><span>Aspect Ratio</span> <span id="stat-aspect" class="font-medium text-white">—</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="mt-5 flex flex-col sm:flex-row gap-3">
+            <button id="optimize-btn"
+                    onclick="optimizeAll()"
+                    class="premium-button flex-1 flex items-center justify-center gap-3 bg-[#22C55E] hover:bg-[#4ade80] active:bg-[#16a34a] text-[#0B1220] font-semibold text-lg py-[15px] px-8 rounded-3xl shadow-xl">
+                <i class="fa-solid fa-magic"></i>
+                <span>Optimize All Images</span>
+            </button>
+            
+            <button id="download-btn"
+                    onclick="downloadSelected()"
+                    class="premium-button flex-1 flex items-center justify-center gap-3 border border-[#22C55E] text-[#22C55E] hover:bg-[#22C55E] hover:text-[#0B1220] font-semibold text-lg py-[15px] px-8 rounded-3xl transition-all">
+                <i class="fa-solid fa-download"></i>
+                <span>Download Selected</span>
+            </button>
+        </div>
+
+        <!-- Advanced Tools (Collapsible - Contains Resize, Presets, Queue, ZIP) -->
+        <div class="mt-5">
+            <button id="advanced-toggle"
+                    class="flex w-full items-center justify-between px-1 py-2.5 text-sm font-medium text-[#B8C1D1] hover:text-white transition-colors">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-cog"></i>
+                    <span>Advanced Tools</span>
+                </div>
+                <i class="fa-solid fa-chevron-down transition-transform" id="advanced-chevron"></i>
+            </button>
+            
+            <div id="advanced-panel" class="hidden mt-2 premium-card rounded-3xl p-5">
+                
+                <!-- Resize Section -->
+                <div class="mb-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs font-semibold text-[#B8C1D1]">RESIZE</div>
+                        <button onclick="resetSize()" 
+                                class="text-xs px-3 py-1 bg-[#0B1220] hover:bg-[#1B4332] border border-[#1B4332] rounded-xl text-[#B8C1D1]">
+                            Reset
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3 mb-2.5">
+                        <div>
+                            <div class="text-xs text-[#B8C1D1] mb-1">Width (px)</div>
+                            <input type="number" id="width-input" placeholder="Auto" 
+                                   class="w-full bg-[#0B1220] border border-[#1B4332] rounded-2xl px-4 py-2 text-sm font-mono"
+                                   oninput="handleResizeInput('width', this.value)">
+                        </div>
+                        <div>
+                            <div class="text-xs text-[#B8C1D1] mb-1">Height (px)</div>
+                            <input type="number" id="height-input" placeholder="Auto" 
+                                   class="w-full bg-[#0B1220] border border-[#1B4332] rounded-2xl px-4 py-2 text-sm font-mono"
+                                   oninput="handleResizeInput('height', this.value)">
+                        </div>
+                    </div>
+                    
+                    <label class="flex items-center gap-2 cursor-pointer text-xs">
+                        <input type="checkbox" id="lock-checkbox" checked 
+                               class="accent-[#22C55E] w-4 h-4" 
+                               onchange="currentSettings.lockAspect = this.checked">
+                        <span class="text-[#B8C1D1]">Lock aspect ratio</span>
+                    </label>
+                </div>
+
+                <!-- Social Presets -->
+                <div class="mb-6">
+                    <div class="text-xs font-semibold text-[#B8C1D1] mb-2">SOCIAL MEDIA PRESETS</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                        <button onclick="applyPreset(1080,1080)" class="preset-btn bg-[#0B1220] border border-[#1B4332] rounded-2xl hover:border-[#22C55E] px-3 py-1.5 font-medium">Instagram Post</button>
+                        <button onclick="applyPreset(1080,1920)" class="preset-btn bg-[#0B1220] border border-[#1B4332] rounded-2xl hover:border-[#22C55E] px-3 py-1.5 font-medium">Instagram Story</button>
+                        <button onclick="applyPreset(1200,630)" class="preset-btn bg-[#0B1220] border border-[#1B4332] rounded-2xl hover:border-[#22C55E] px-3 py-1.5 font-medium">Facebook Post</button>
+                        <button onclick="applyPreset(820,312)" class="preset-btn bg-[#0B1220] border border-[#1B4332] rounded-2xl hover:border-[#22C55E] px-3 py-1.5 font-medium">Facebook Cover</button>
+                        <button onclick="applyPreset(1280,720)" class="preset-btn bg-[#0B1220] border border-[#1B4332] rounded-2xl hover:border-[#22C55E] px-3 py-1.5 font-medium">YouTube Thumbnail</button>
+                        <button onclick="applyPreset(500,500)" class="preset-btn bg-[#0B1220] border border-[#1B4332] rounded-2xl hover:border-[#22C55E] px-3 py-1.5 font-medium">WhatsApp DP</button>
+                        <button onclick="applyPreset(1200,627)" class="preset-btn bg-[#0B1220] border border-[#1B4332] rounded-2xl hover:border-[#22C55E] px-3 py-1.5 font-medium col-span-2 sm:col-span-1">LinkedIn Post</button>
+                    </div>
+                </div>
+
+                <!-- Queue &amp; Batch -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-xs font-semibold text-[#B8C1D1]">IMAGE QUEUE <span id="queue-count" class="font-mono text-[10px] bg-[#1B4332] px-2 py-px rounded-full">0</span></div>
+                    </div>
+                    
+                    <div id="queue-list" class="space-y-2 max-h-[180px] overflow-y-auto pr-1 text-sm">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-2 mt-4 pt-4 border-t border-[#1B4332]">
+                        <button onclick="downloadZip()" 
+                                class="flex-1 flex items-center justify-center gap-2 bg-[#1B4332] hover:bg-[#2E7D32] text-white font-medium py-2.5 px-5 rounded-2xl transition-colors text-sm">
+                            <i class="fa-solid fa-file-archive"></i>
+                            <span>Download All as ZIP</span>
+                        </button>
+                        
+                        <button onclick="clearAll()" 
+                                class="flex-1 flex items-center justify-center gap-2 border border-red-900/60 hover:bg-red-900/10 text-red-400 hover:text-red-300 font-medium py-2.5 px-5 rounded-2xl transition-colors text-sm">
+                            <i class="fa-solid fa-trash"></i>
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust / Footer -->
+        <div class="mt-7 text-center">
+            <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-xs text-[#B8C1D1]">
+                <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved text-[#22C55E]"></i>
+                    <span>100% private — processed in your browser</span>
+                </div>
+                <div class="hidden sm:block w-px h-3 bg-[#1B4332]"></div>
+                <div>No files uploaded to any server</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Large Image Modal (click Original or Optimized in side-by-side to open) -->
+    <div id="fullscreen-modal" onclick="if (event.target.id === 'fullscreen-modal') closeFullscreen()" 
+         class="hidden fixed inset-0 bg-black/95 z-[100] items-center justify-center p-4 md:p-8">
+        <div class="bg-[#162033] rounded-3xl w-full max-w-6xl overflow-hidden fintech-shadow" onclick="event.stopImmediatePropagation()">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-[#1B4332]">
+                <div>
+                    <div class="font-semibold text-lg" id="modal-title">Large Preview</div>
+                    <div id="modal-filename" class="text-sm text-[#B8C1D1]"></div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="downloadSelected(); closeFullscreen()" 
+                            class="flex items-center gap-2 px-4 py-2 text-sm bg-[#22C55E] text-[#0B1220] font-semibold rounded-2xl">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download</span>
+                    </button>
+                    <button onclick="closeFullscreen()" 
+                            class="w-9 h-9 flex items-center justify-center text-[#B8C1D1] hover:text-white hover:bg-[#1B4332] rounded-2xl transition-colors">
+                        <i class="fa-solid fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Large Image Viewer -->
+            <div class="p-6 flex items-center justify-center" style="min-height: 60vh; background: #0B1220;">
+                <img id="modal-large-image" class="max-w-full max-h-[70vh] object-contain rounded-xl" alt="Large preview">
+            </div>
+            
+            <div class="px-6 py-3 border-t border-[#1B4332] bg-[#0B1220] text-center">
+                <p class="text-xs text-[#B8C1D1]">Click anywhere outside or press ESC to close</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[200] flex flex-col gap-2"></div>
+
+    <script>
+        // Tailwind script
+        function initTailwind() {
+            // Already using CDN, no additional config needed
+        }
+
+        // Global application state
+        let images = [];
+        let processed = {};
+        let selectedId = null;
+        let currentSettings = {
+            format: 'image/webp',
+            quality: 0.85,
+            width: null,
+            height: null,
+            lockAspect: true
+        };
+        let currentLiveUrl = null;
+        let currentLargeUrl = null;
+
+        // Utility: format file sizes nicely
+        function formatBytes(bytes) {
+            if (!bytes || bytes === 0) return '0 B';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function getExt(mime) {
+            if (mime.includes('jpeg') || mime.includes('jpg')) return 'jpg';
+            if (mime.includes('png')) return 'png';
+            if (mime.includes('webp')) return 'webp';
+            return 'jpg';
+        }
+
+        function getImageDimensions(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve({ width: img.width, height: img.height });
+                img.onerror = () => resolve({ width: 800, height: 600 });
+                img.src = url;
+            });
+        }
+
+        // Core image processing function - REAL conversion, compression & resize
+        async function processImage(orig, settings) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    let targetW = settings.width || img.width;
+                    let targetH = settings.height || img.height;
+
+                    if (settings.width && settings.height) {
+                        targetW = settings.width;
+                        targetH = settings.height;
+                    } else if (settings.width) {
+                        targetH = Math.round(img.height * (settings.width / img.width));
+                    } else if (settings.height) {
+                        targetW = Math.round(img.width * (settings.height / img.height));
+                    }
+
+                    targetW = Math.max(10, Math.round(targetW));
+                    targetH = Math.max(10, Math.round(targetH));
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d', { alpha: true });
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                    const mimeType = settings.format;
+                    const quality = (mimeType === 'image/png') ? undefined : settings.quality;
+
+                    canvas.toBlob((blob) => {
+                        if (!blob) {
+                            resolve(null);
+                            return;
+                        }
+                        const url = URL.createObjectURL(blob);
+                        resolve({
+                            blob: blob,
+                            size: blob.size,
+                            url: url,
+                            width: targetW,
+                            height: targetH,
+                            format: mimeType
+                        });
+                    }, mimeType, quality);
+                };
+                img.onerror = () => resolve(null);
+                img.src = orig.origUrl;
+            });
+        }
+
+        // Update the live preview (real-time side-by-side)
+        async function updatePreview() {
+            if (!selectedId || images.length === 0) return;
+
+            const orig = images.find(i => i.id === selectedId);
+            if (!orig) return;
+
+            document.getElementById('preview-filename').textContent = orig.name;
+
+            const sideBefore = document.getElementById('side-before');
+            const sideAfter = document.getElementById('side-after');
+
+            sideBefore.src = orig.origUrl;
+
+            // Generate live optimized version
+            const live = await processImage(orig, currentSettings);
+            if (!live) return;
+
+            // Clean up previous live URL
+            if (currentLiveUrl) {
+                URL.revokeObjectURL(currentLiveUrl);
+            }
+            currentLiveUrl = live.url;
+
+            sideAfter.src = live.url;
+
+            // Update stats with live data
+            updateStats(live.size, live.width, live.height);
+        }
+
+
+
+        // Update statistics (quick + detailed)
+        function updateStats(convSize, liveW, liveH) {
+            if (!selectedId) return;
+
+            const orig = images.find(i => i.id === selectedId);
+            if (!orig) return;
+
+            const origSize = orig.origSize;
+            const finalConvSize = convSize || origSize;
+
+            document.getElementById('stat-orig-size').textContent = formatBytes(origSize);
+            document.getElementById('stat-conv-size').textContent = formatBytes(finalConvSize);
+
+            const savedPercent = origSize > 0 ? ((origSize - finalConvSize) / origSize * 100) : 0;
+            const savedEl = document.getElementById('stat-saved');
+            savedEl.textContent = savedPercent.toFixed(1) + '%';
+            savedEl.style.color = savedPercent > 0 ? '#22C55E' : '#B8C1D1';
+
+            // Detailed stats
+            const resEl = document.getElementById('stat-resolution');
+            const formatEl = document.getElementById('stat-format');
+            const ratioEl = document.getElementById('stat-ratio');
+            const aspectEl = document.getElementById('stat-aspect');
+
+            if (resEl) resEl.textContent = `${orig.origWidth}×${orig.origHeight} → ${liveW || orig.origWidth}×${liveH || orig.origHeight}`;
+            if (formatEl) formatEl.textContent = currentSettings.format.split('/')[1].toUpperCase();
+            if (ratioEl) {
+                const ratio = origSize > finalConvSize ? ((origSize - finalConvSize) / origSize * 100).toFixed(1) : '0';
+                ratioEl.textContent = ratio + '%';
+            }
+            if (aspectEl) {
+                const aspect = (liveW && liveH) ? (liveW / liveH).toFixed(2) : (orig.origWidth / orig.origHeight).toFixed(2);
+                aspectEl.textContent = aspect + ':1';
+            }
+        }
+
+        // Show large image when user clicks Original or Optimized in the side-by-side preview
+        function showLargeImage(type) {
+            if (!selectedId) return;
+
+            const orig = images.find(i => i.id === selectedId);
+            if (!orig) return;
+
+            const modal = document.getElementById('fullscreen-modal');
+            const modalImg = document.getElementById('modal-large-image');
+            const modalTitle = document.getElementById('modal-title');
+            const modalFilename = document.getElementById('modal-filename');
+
+            modalFilename.textContent = orig.name;
+
+            if (type === 'original') {
+                modalTitle.textContent = 'Original Image';
+                modalImg.src = orig.origUrl;
+            } else {
+                modalTitle.textContent = 'Optimized Image';
+                // Use the current live optimized if available, otherwise process on the fly
+                if (currentLiveUrl) {
+                    modalImg.src = currentLiveUrl;
+                } else {
+                    processImage(orig, currentSettings).then(live => {
+                        if (live) {
+                            modalImg.src = live.url;
+                            currentLargeUrl = live.url; // track for cleanup
+                        }
+                    });
+                }
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+
+
+        // Set output format
+        function setFormat(el, fmt) {
+            currentSettings.format = fmt;
+            
+            document.querySelectorAll('.format-btn').forEach(b => {
+                b.classList.remove('!bg-[#22C55E]', '!text-[#0B1220]', 'active');
+                if (b.dataset.format === fmt) {
+                    b.classList.add('!bg-[#22C55E]', '!text-[#0B1220]', 'active');
+                }
+            });
+            
+            updatePreview();
+        }
+
+        // Quality slider / input
+        function handleQuality(val) {
+            let q = parseInt(val);
+            if (isNaN(q)) q = 85;
+            q = Math.max(10, Math.min(100, q));
+            
+            currentSettings.quality = q / 100;
+            
+            document.getElementById('quality-slider').value = q;
+            document.getElementById('quality-num').value = q;
+            
+            updatePreview();
+        }
+
+        // Resize inputs with optional aspect lock
+        function handleResizeInput(type, val) {
+            let num = val === '' || val === null ? null : parseInt(val);
+            if (num !== null && isNaN(num)) num = null;
+
+            const orig = selectedId ? images.find(i => i.id === selectedId) : null;
+
+            if (type === 'width') {
+                currentSettings.width = num;
+                if (currentSettings.lockAspect && orig && num && orig.origWidth > 0) {
+                    const newH = Math.round(orig.origHeight * (num / orig.origWidth));
+                    currentSettings.height = newH;
+                    const hInput = document.getElementById('height-input');
+                    if (hInput) hInput.value = newH;
+                }
+            } else {
+                currentSettings.height = num;
+                if (currentSettings.lockAspect && orig && num && orig.origHeight > 0) {
+                    const newW = Math.round(orig.origWidth * (num / orig.origHeight));
+                    currentSettings.width = newW;
+                    const wInput = document.getElementById('width-input');
+                    if (wInput) wInput.value = newW;
+                }
+            }
+
+            updatePreview();
+        }
+
+        // Apply social media preset dimensions
+        function applyPreset(w, h) {
+            currentSettings.width = w;
+            currentSettings.height = h;
+            currentSettings.lockAspect = true;
+
+            const wInput = document.getElementById('width-input');
+            const hInput = document.getElementById('height-input');
+            const lockCheck = document.getElementById('lock-checkbox');
+
+            if (wInput) wInput.value = w;
+            if (hInput) hInput.value = h;
+            if (lockCheck) lockCheck.checked = true;
+
+            updatePreview();
+        }
+
+        function resetSize() {
+            currentSettings.width = null;
+            currentSettings.height = null;
+
+            const wInput = document.getElementById('width-input');
+            const hInput = document.getElementById('height-input');
+
+            if (wInput) wInput.value = '';
+            if (hInput) hInput.value = '';
+
+            updatePreview();
+        }
+
+        // Render thumbnail bar for multi-upload
+        function renderThumbnails() {
+            const container = document.getElementById('thumbnails');
+            const countEl = document.getElementById('image-count');
+            container.innerHTML = '';
+
+            countEl.textContent = images.length;
+
+            images.forEach(img => {
+                const isActive = selectedId === img.id;
+                const div = document.createElement('div');
+                div.className = `thumbnail flex-shrink-0 w-[66px] cursor-pointer ${isActive ? 'active' : ''}`;
+                
+                div.innerHTML = `
+                    <div class="relative">
+                        <img src="${img.origUrl}" class="w-[66px] h-[66px] object-cover rounded-2xl border ${isActive ? 'border-[#22C55E]' : 'border-[#1B4332]'}">
+                        <div class="absolute top-1 right-1 px-1.5 py-px text-[9px] font-mono bg-black/70 rounded text-white">${getExtFromName(img.name)}</div>
+                    </div>
+                    <div class="text-[10px] mt-1 text-center text-[#B8C1D1] truncate px-1">${img.name}</div>
+                `;
+                
+                div.onclick = () => {
+                    selectedId = img.id;
+                    updateUI();
+                };
+                
+                container.appendChild(div);
+            });
+        }
+
+        function getExtFromName(name) {
+            const ext = name.split('.').pop().toLowerCase();
+            return ext === 'jpeg' ? 'jpg' : ext;
+        }
+
+        // Render advanced queue list
+        function renderQueue() {
+            const container = document.getElementById('queue-list');
+            const countEl = document.getElementById('queue-count');
+            container.innerHTML = '';
+
+            countEl.textContent = images.length;
+
+            if (images.length === 0) return;
+
+            images.forEach(img => {
+                const p = processed[img.id];
+                const convSizeText = p ? formatBytes(p.size) : 'Pending';
+                const statusHTML = p 
+                    ? `<span class="text-[#22C55E] text-[10px]">Optimized</span>` 
+                    : `<span class="text-amber-400 text-[10px]">Pending</span>`;
+
+                const div = document.createElement('div');
+                div.className = `flex items-center gap-3 bg-[#0B1220] p-2 rounded-2xl cursor-pointer hover:bg-[#1B4332] transition-colors ${selectedId === img.id ? 'ring-1 ring-[#22C55E]' : ''}`;
+                
+                div.innerHTML = `
+                    <img src="${img.origUrl}" class="w-9 h-9 object-cover rounded-xl flex-shrink-0 border border-[#1B4332]">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-medium truncate">${img.name}</div>
+                        <div class="text-[10px] text-[#B8C1D1]">Orig: ${formatBytes(img.origSize)} • ${convSizeText}</div>
+                    </div>
+                    <div class="flex flex-col items-end gap-0.5 flex-shrink-0 text-right">
+                        <div>${statusHTML}</div>
+                        <div class="flex gap-1">
+                            <button class="text-[#22C55E] hover:text-white p-1" title="Download this image"><i class="fa-solid fa-download text-xs"></i></button>
+                            <button class="text-red-400 hover:text-red-300 p-1" title="Remove"><i class="fa-solid fa-trash text-xs"></i></button>
+                        </div>
+                    </div>
+                `;
+
+                div.onclick = (e) => {
+                    if (!e.target.closest('button')) {
+                        selectedId = img.id;
+                        updateUI();
+                    }
+                };
+
+                // Download button in queue
+                div.querySelector('.fa-download').parentElement.onclick = (e) => {
+                    e.stopImmediatePropagation();
+                    selectedId = img.id;
+                    downloadSelected();
+                };
+
+                // Remove button in queue
+                div.querySelector('.fa-trash').parentElement.onclick = (e) => {
+                    e.stopImmediatePropagation();
+                    removeImage(img.id);
+                };
+
+                container.appendChild(div);
+            });
+        }
+
+        // Master UI update function
+        function updateUI() {
+            const hasImages = images.length > 0;
+            const thumbnailsSection = document.getElementById('thumbnails-section');
+            const emptyState = document.getElementById('preview-empty');
+            const sidePreview = document.getElementById('side-preview');
+
+            thumbnailsSection.classList.toggle('hidden', !hasImages);
+
+            if (!hasImages) {
+                emptyState.classList.remove('hidden');
+                
+                // COMPLETELY hide the side-by-side area (the whole grid + labels + images)
+                // so absolutely nothing (no "Original image", no "Optimized image", no icons, no broken placeholders) is visible
+                sidePreview.classList.add('hidden');
+                sidePreview.style.cssText = 'display:none !important; visibility:hidden !important; height:0 !important; min-height:0 !important; overflow:hidden !important; opacity:0 !important;';
+
+                // Aggressively clear the two <img> elements
+                const sideBefore = document.getElementById('side-before');
+                const sideAfter = document.getElementById('side-after');
+                if (sideBefore) {
+                    sideBefore.removeAttribute('src');
+                    sideBefore.alt = '';
+                    sideBefore.style.display = 'none';
+                }
+                if (sideAfter) {
+                    sideAfter.removeAttribute('src');
+                    sideAfter.alt = '';
+                    sideAfter.style.display = 'none';
+                }
+
+                // Explicitly hide the labels too (they are the "Original" / "Optimized" text boxes)
+                sidePreview.querySelectorAll('.compare-label').forEach(label => {
+                    label.style.display = 'none';
+                    label.style.visibility = 'hidden';
+                });
+
+                document.getElementById('preview-filename').textContent = 'Upload an image to begin';
+                document.getElementById('stat-orig-size').textContent = '—';
+                document.getElementById('stat-conv-size').textContent = '—';
+                document.getElementById('stat-saved').textContent = '—';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Show the side-by-side area normally when we have images
+            sidePreview.classList.remove('hidden');
+            sidePreview.style.cssText = '';   // reset all forced hiding styles
+            sidePreview.style.display = 'block';
+
+            // Re-enable the images and labels
+            const sideBefore = document.getElementById('side-before');
+            const sideAfter = document.getElementById('side-after');
+            if (sideBefore) sideBefore.style.display = '';
+            if (sideAfter) sideAfter.style.display = '';
+
+            sidePreview.querySelectorAll('.compare-label').forEach(label => {
+                label.style.display = '';
+                label.style.visibility = '';
+            });
+
+            renderThumbnails();
+            renderQueue();
+
+            if (selectedId) {
+                updatePreview();
+            } else if (images.length > 0) {
+                selectedId = images[0].id;
+                updatePreview();
+            }
+        }
+
+
+
+        // Download currently selected image (real processing)
+        async function downloadSelected() {
+            if (!selectedId) {
+                showToast('Please select an image first', 'error');
+                return;
+            }
+
+            const orig = images.find(i => i.id === selectedId);
+            if (!orig) return;
+
+            const btn = document.getElementById('download-btn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Preparing...`;
+
+            try {
+                const result = await processImage(orig, currentSettings);
+                if (!result) throw new Error('Processing failed');
+
+                const ext = getExt(currentSettings.format);
+                let filename = orig.name;
+                if (filename.includes('.')) {
+                    filename = filename.substring(0, filename.lastIndexOf('.')) + '.' + ext;
+                } else {
+                    filename += '.' + ext;
+                }
+
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(result.blob);
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+
+                showToast('Download started', 'success');
+            } catch (err) {
+                showToast('Download failed. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        // Batch optimize all images (real processing)
+        async function optimizeAll() {
+            if (images.length === 0) return;
+
+            const btn = document.getElementById('optimize-btn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+
+            let completed = 0;
+            const total = images.length;
+
+            for (let i = 0; i < images.length; i++) {
+                const img = images[i];
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Optimizing ${completed + 1}/${total}...`;
+
+                const result = await processImage(img, currentSettings);
+                if (result) {
+                    if (processed[img.id]) {
+                        URL.revokeObjectURL(processed[img.id].url);
+                    }
+                    processed[img.id] = result;
+                }
+                completed++;
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+
+            updateUI();
+            showToast(`${total} image${total > 1 ? 's' : ''} optimized`, 'success');
+
+            if (selectedId) {
+                updatePreview();
+            }
+        }
+
+        // Create and download ZIP of all images (using JSZip)
+        async function downloadZip() {
+            if (images.length === 0) {
+                showToast('No images to download', 'error');
+                return;
+            }
+
+            const btns = document.querySelectorAll('#advanced-panel button');
+            btns.forEach(b => b.disabled = true);
+
+            try {
+                const zip = new JSZip();
+                let processedCount = 0;
+
+                for (let img of images) {
+                    let result;
+                    if (processed[img.id]) {
+                        result = processed[img.id];
+                    } else {
+                        result = await processImage(img, currentSettings);
+                    }
+
+                    if (result && result.blob) {
+                        const ext = getExt(currentSettings.format);
+                        let filename = img.name;
+                        if (filename.includes('.')) {
+                            filename = filename.substring(0, filename.lastIndexOf('.')) + '.' + ext;
+                        } else {
+                            filename += '.' + ext;
+                        }
+                        zip.file(filename, result.blob);
+                        processedCount++;
+                    }
+                }
+
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(zipBlob);
+                a.download = 'willmint-images.zip';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+
+                showToast(`ZIP created with ${processedCount} images`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to create ZIP. Please try again.', 'error');
+            } finally {
+                btns.forEach(b => b.disabled = false);
+            }
+        }
+
+        function removeImage(id) {
+            const idx = images.findIndex(i => i.id === id);
+            if (idx === -1) return;
+
+            const img = images[idx];
+            
+            if (img.origUrl) URL.revokeObjectURL(img.origUrl);
+            if (processed[id]) {
+                URL.revokeObjectURL(processed[id].url);
+                delete processed[id];
+            }
+
+            images.splice(idx, 1);
+
+            if (selectedId === id) {
+                selectedId = images.length > 0 ? images[0].id : null;
+            }
+
+            if (currentLiveUrl) {
+                URL.revokeObjectURL(currentLiveUrl);
+                currentLiveUrl = null;
+            }
+
+            updateUI();
+            showToast('Image removed', 'success');
+        }
+
+        function clearAll() {
+            images.forEach(img => {
+                if (img.origUrl) URL.revokeObjectURL(img.origUrl);
+            });
+            Object.keys(processed).forEach(id => {
+                if (processed[id] && processed[id].url) URL.revokeObjectURL(processed[id].url);
+            });
+
+            if (currentLiveUrl) {
+                URL.revokeObjectURL(currentLiveUrl);
+            }
+
+            images = [];
+            processed = {};
+            selectedId = null;
+            currentLiveUrl = null;
+
+            updateUI();
+            showToast('All images cleared', 'success');
+        }
+
+        // Toast notifications
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            
+            const toast = document.createElement('div');
+            toast.className = `toast flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-sm max-w-xs ${
+                type === 'success' 
+                    ? 'bg-[#162033] border-[#22C55E]/50 text-white' 
+                    : 'bg-[#162033] border-red-500/50 text-white'
+            }`;
+            
+            const icon = type === 'success' 
+                ? '<i class="fa-solid fa-check-circle text-[#22C55E]"></i>' 
+                : '<i class="fa-solid fa-exclamation-circle text-red-400"></i>';
+            
+            toast.innerHTML = `
+                <div class="flex-shrink-0">${icon}</div>
+                <div class="flex-1">${message}</div>
+                <button class="text-[#B8C1D1] hover:text-white ml-2">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(toast);
+
+            toast.querySelector('button').onclick = () => {
+                toast.style.transition = 'all 0.2s ease';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 150);
+            };
+
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.style.transition = 'all 0.2s ease';
+                    toast.style.opacity = '0';
+                    setTimeout(() => {
+                        if (toast.parentNode) toast.remove();
+                    }, 150);
+                }
+            }, 3700);
+        }
+
+        // Handle file uploads (drag + drop + click)
+        async function handleFiles(fileList) {
+            const files = Array.from(fileList);
+            const validFiles = [];
+            let skipped = 0;
+
+            for (let file of files) {
+                if (!file.type.startsWith('image/')) {
+                    skipped++;
+                    continue;
+                }
+                if (file.size > 10 * 1024 * 1024) {
+                    skipped++;
+                    continue;
+                }
+                validFiles.push(file);
+            }
+
+            if (skipped > 0) {
+                showToast(`${skipped} file(s) skipped (invalid format or larger than 10MB)`, 'error');
+            }
+
+            if (validFiles.length === 0) return;
+
+            for (let file of validFiles) {
+                const url = URL.createObjectURL(file);
+                const dims = await getImageDimensions(url);
+
+                const id = 'img_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+
+                images.push({
+                    id: id,
+                    name: file.name,
+                    origSize: file.size,
+                    origWidth: dims.width,
+                    origHeight: dims.height,
+                    origUrl: url
+                });
+            }
+
+            if (validFiles.length > 0) {
+                selectedId = images[images.length - 1].id;
+            }
+
+            updateUI();
+            showToast(`${validFiles.length} image(s) uploaded`, 'success');
+        }
+
+
+
+        // All event listeners
+        function initEventListeners() {
+            // Upload zone
+            const uploadZone = document.getElementById('upload-zone');
+            const fileInput = document.getElementById('file-input');
+
+            uploadZone.addEventListener('click', () => fileInput.click());
+            
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFiles(e.target.files);
+                    e.target.value = '';
+                }
+            });
+
+            // Drag & drop
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('dragover');
+            });
+
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('dragover');
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    handleFiles(e.dataTransfer.files);
+                }
+            });
+
+            // Quality sync
+            const qualitySlider = document.getElementById('quality-slider');
+            const qualityNum = document.getElementById('quality-num');
+
+            qualitySlider.addEventListener('input', () => {
+                qualityNum.value = qualitySlider.value;
+            });
+            qualityNum.addEventListener('input', () => {
+                qualitySlider.value = qualityNum.value;
+            });
+
+            // Aspect ratio lock
+            const lockCheck = document.getElementById('lock-checkbox');
+            lockCheck.addEventListener('change', () => {
+                currentSettings.lockAspect = lockCheck.checked;
+            });
+
+            // Advanced panel toggle
+            const advancedToggle = document.getElementById('advanced-toggle');
+            const advancedPanel = document.getElementById('advanced-panel');
+            const chevron = document.getElementById('advanced-chevron');
+
+            advancedToggle.addEventListener('click', () => {
+                advancedPanel.classList.toggle('hidden');
+                if (advancedPanel.classList.contains('hidden')) {
+                    chevron.classList.remove('fa-chevron-up');
+                    chevron.classList.add('fa-chevron-down');
+                } else {
+                    chevron.classList.remove('fa-chevron-down');
+                    chevron.classList.add('fa-chevron-up');
+                }
+            });
+
+            // Detailed stats toggle
+            const statsToggle = document.getElementById('stats-toggle');
+            const detailedStats = document.getElementById('detailed-stats');
+
+            statsToggle.addEventListener('click', () => {
+                detailedStats.classList.toggle('hidden');
+                const icon = statsToggle.querySelector('i');
+                if (detailedStats.classList.contains('hidden')) {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+
+            // Global keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const modal = document.getElementById('fullscreen-modal');
+                    if (!modal.classList.contains('hidden')) {
+                        closeFullscreen();
+                    }
+                }
+                if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    optimizeAll();
+                }
+            });
+
+            // Initial format button styling
+            setTimeout(() => {
+                const defaultBtn = document.querySelector('.format-btn[data-format="image/webp"]');
+                if (defaultBtn) {
+                    defaultBtn.classList.add('!bg-[#22C55E]', '!text-[#0B1220]', 'active');
+                }
+            }, 80);
+        }
+
+        // Open large preview (used by header button and side-by-side clicks)
+        function openFullscreen() {
+            // Default to showing the optimized (processed) image large
+            showLargeImage('optimized');
+        }
+
+        function closeFullscreen() {
+            const modal = document.getElementById('fullscreen-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            const modalImg = document.getElementById('modal-large-image');
+            if (modalImg && modalImg.src && modalImg.src.startsWith('blob:')) {
+                // Only revoke if it's a live processed one we created for the modal
+                try {
+                    if (currentLargeUrl && modalImg.src === currentLargeUrl) {
+                        URL.revokeObjectURL(currentLargeUrl);
+                        currentLargeUrl = null;
+                    }
+                } catch(e) {}
+            }
+            if (modalImg) modalImg.src = '';
+        }
+
+        // Main boot function
+        function initApp() {
+            initTailwind();
+
+            initEventListeners();
+
+            // Set initial values
+            document.getElementById('quality-slider').value = 85;
+            document.getElementById('quality-num').value = 85;
+            document.getElementById('lock-checkbox').checked = true;
+
+            currentSettings.format = 'image/webp';
+            currentSettings.quality = 0.85;
+
+            // Initial state
+            updateUI();
+
+
+
+            // Accessibility focus styles
+            const style = document.createElement('style');
+            style.innerHTML = `
+                button:focus-visible, input:focus-visible, .format-btn:focus-visible {
+                    outline: 2px solid #22C55E;
+                    outline-offset: 2px;
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Ensure default format is active
+            const webpBtn = document.querySelector('.format-btn[data-format="image/webp"]');
+            if (webpBtn) {
+                webpBtn.classList.add('!bg-[#22C55E]', '!text-[#0B1220]', 'active');
+            }
+
+            // Log success
+            console.log('%c[THE WILLMINT] Production Image Converter ready — clean, simple, premium UX', 'color:#22C55E');
+        }
+
+        // Start the application
+        window.onload = initApp;
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a09753bc8d610c28',t:'MTc4MTA4MzUwOQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
